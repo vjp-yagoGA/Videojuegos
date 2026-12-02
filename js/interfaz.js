@@ -1,0 +1,119 @@
+import { juegos } from "./datos.js";
+import {
+  buscarPorTexto,
+  ordenar,
+  anadir,
+  eliminarPorId,
+  estadisticas
+} from "./logica.js";
+
+let textoBuscado = "";
+let criterio = "ninguno";
+
+function crearTarjeta(juego) {
+  const tarjeta = document.createElement("article");
+  tarjeta.classList.add("tarjeta");
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = juego.titulo;
+
+  const datos = document.createElement("p");
+  datos.textContent =
+    `${juego.genero} · ${juego.plataforma} · ${juego.horasJugadas} horas`;
+
+  tarjeta.append(titulo, datos);
+  return tarjeta;
+}
+
+function pintar(lista) {
+  const listado = document.querySelector("#listado");
+  listado.replaceChildren();
+
+  for (const juego of lista) {
+    listado.append(crearTarjeta(juego));
+  }
+}
+
+function pintarEstadisticas(lista) {
+  const elementoEstadisticas = document.querySelector("#estadisticas");
+  const resultado = estadisticas(lista);
+
+  if (resultado === null) {
+    elementoEstadisticas.textContent = "No hay estadísticas disponibles.";
+    return;
+  }
+
+  elementoEstadisticas.textContent =
+    `Horas totales: ${resultado.total} · ` +
+    `Media: ${resultado.media.toFixed(1)} · ` +
+    `Más horas: ${resultado.juegoConValorMaximo.titulo} (${resultado.maximo})`;
+}
+
+function actualizar() {
+  const juegosEncontrados = buscarPorTexto(juegos, textoBuscado);
+  const juegosOrdenados = ordenar(juegosEncontrados, criterio);
+  const resumen = document.querySelector("#resumen");
+
+  pintar(juegosOrdenados);
+
+  if (juegosOrdenados.length === 0) {
+    resumen.textContent =
+      `No hay resultados. Mostrando 0 de ${juegos.length} videojuegos.`;
+    return;
+  }
+
+  resumen.textContent =
+    `Mostrando ${juegosOrdenados.length} de ${juegos.length} videojuegos.`;
+}
+
+function guardarCookie(nombre, valor, dias) {
+  const segundos = dias * 24 * 60 * 60;
+  const texto = encodeURIComponent(valor);
+  document.cookie =
+    `${nombre}=${texto}; max-age=${segundos}; path=/`;
+}
+
+function leerCookie(nombre) {
+  const partes = document.cookie.split("; ");
+
+  for (const parte of partes) {
+    const [clave, valor] = parte.split("=");
+    if (clave === nombre) {
+      return decodeURIComponent(valor);
+    }
+  }
+
+  return null;
+}
+
+const buscador = document.querySelector("#buscador");
+const botonOrdenTitulo = document.querySelector("#ordenTitulo");
+const botonOrdenHoras = document.querySelector("#ordenHoras");
+
+buscador.addEventListener("input", () => {
+  textoBuscado = buscador.value;
+  actualizar();
+});
+
+botonOrdenTitulo.addEventListener("click", () => {
+  criterio = "titulo";
+  guardarCookie("ordenVideojuegos", criterio, 30);
+  actualizar();
+});
+
+botonOrdenHoras.addEventListener("click", () => {
+  criterio = "horasJugadas";
+  guardarCookie("ordenVideojuegos", criterio, 30);
+  actualizar();
+});
+
+const ordenGuardado = leerCookie("ordenVideojuegos");
+if (
+  ordenGuardado === "titulo" ||
+  ordenGuardado === "horasJugadas"
+) {
+  criterio = ordenGuardado;
+}
+
+pintarEstadisticas(juegos);
+actualizar();

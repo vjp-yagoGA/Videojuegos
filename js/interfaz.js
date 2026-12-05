@@ -1,4 +1,5 @@
 import { juegos } from "./datos.js";
+import { Videojuego } from "./videojuego.js";
 import {
   buscarPorTexto,
   ordenar,
@@ -9,6 +10,7 @@ import {
 
 let textoBuscado = "";
 let criterio = "ninguno";
+const videojuegos = juegos.map((datos) => new Videojuego(datos));
 
 function crearTarjeta(juego) {
   const tarjeta = document.createElement("article");
@@ -19,7 +21,7 @@ function crearTarjeta(juego) {
 
   const datos = document.createElement("p");
   datos.textContent =
-    `${juego.genero} · ${juego.plataforma} · ${juego.horasJugadas} horas`;
+    `${juego.descripcion()} · ${juego.horasTexto}`;
 
   tarjeta.append(titulo, datos);
   return tarjeta;
@@ -50,7 +52,7 @@ function pintarEstadisticas(lista) {
 }
 
 function actualizar() {
-  const juegosEncontrados = buscarPorTexto(juegos, textoBuscado);
+  const juegosEncontrados = buscarPorTexto(videojuegos, textoBuscado);
   const juegosOrdenados = ordenar(juegosEncontrados, criterio);
   const resumen = document.querySelector("#resumen");
 
@@ -58,12 +60,12 @@ function actualizar() {
 
   if (juegosOrdenados.length === 0) {
     resumen.textContent =
-      `No hay resultados. Mostrando 0 de ${juegos.length} videojuegos.`;
+      `No hay resultados. Mostrando 0 de ${videojuegos.length} videojuegos.`;
     return;
   }
 
   resumen.textContent =
-    `Mostrando ${juegosOrdenados.length} de ${juegos.length} videojuegos.`;
+    `Mostrando ${juegosOrdenados.length} de ${videojuegos.length} videojuegos.`;
 }
 
 function guardarCookie(nombre, valor, dias) {
@@ -115,5 +117,5 @@ if (
   criterio = ordenGuardado;
 }
 
-pintarEstadisticas(juegos);
+pintarEstadisticas(videojuegos);
 actualizar();

@@ -61,6 +61,34 @@ export class VideojuegosColeccion {
   }
 
   /**
+   * Calcula estadísticas sobre la colección.
+   * @returns {Object|null} Horas totales, media y cantidad de juegos cortos.
+   */
+  estadisticas() {
+    if (this._videojuegos.length === 0) {
+      return null;
+    }
+
+    const total = this._videojuegos.reduce(
+      (suma, videojuego) => suma + videojuego.horasJugadas,
+      0
+    );
+    const cortos = this._videojuegos.filter(
+      (videojuego) => videojuego.esCorto()
+    ).length;
+    const generos = this._videojuegos.map(
+      (videojuego) => videojuego.genero
+    );
+
+    return {
+      total,
+      media: total / this._videojuegos.length,
+      cortos,
+      generos
+    };
+  }
+
+  /**
    * Crea una colección a partir de datos planos.
    * @param {Object[]} datos - Datos de los videojuegos.
    * @returns {VideojuegosColeccion} Colección creada.

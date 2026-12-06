@@ -29,4 +29,8 @@ export class Videojuego extends Publicacion {
   descripcion() {
     return `${super.descripcion()} · ${this.plataforma}`;
   }
+
+  esCorto(limite = 20) {
+    return this.horasJugadas <= limite;
+  }
 }

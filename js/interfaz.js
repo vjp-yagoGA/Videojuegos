@@ -20,8 +20,9 @@ function crearTarjeta(juego) {
   titulo.textContent = juego.titulo;
 
   const datos = document.createElement("p");
+  const duracion = juego.esCorto() ? "Corto" : "Largo";
   datos.textContent =
-    `${juego.descripcion()} · ${juego.horasTexto}`;
+    `${juego.descripcion()} · ${juego.horasTexto} · ${duracion}`;
 
   tarjeta.append(titulo, datos);
   return tarjeta;

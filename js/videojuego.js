@@ -1,8 +1,9 @@
-export class Videojuego {
+import { Publicacion } from "./publicacion.js";
+
+export class Videojuego extends Publicacion {
   constructor(datos) {
+    super(datos.titulo, datos.genero);
     this.id = datos.id;
-    this.titulo = datos.titulo;
-    this.genero = datos.genero;
     this.plataforma = datos.plataforma;
     this.horasJugadas = datos.horasJugadas;
     this.valoracion = datos.valoracion;
@@ -26,6 +27,6 @@ export class Videojuego {
   }
 
   descripcion() {
-    return `${this.titulo} · ${this.genero} · ${this.plataforma}`;
+    return `${super.descripcion()} · ${this.plataforma}`;
   }
 }

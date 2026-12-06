@@ -37,19 +37,27 @@ function pintar(lista) {
   }
 }
 
-function pintarEstadisticas(lista) {
+function pintarEstadisticas() {
   const elementoEstadisticas = document.querySelector("#estadisticas");
-  const resultado = estadisticas(lista);
+  const resultado = coleccion.estadisticas();
 
   if (resultado === null) {
-    elementoEstadisticas.textContent = "No hay estadísticas disponibles.";
+    elementoEstadisticas.replaceChildren();
     return;
   }
 
-  elementoEstadisticas.textContent =
-    `Horas totales: ${resultado.total} · ` +
-    `Media: ${resultado.media.toFixed(1)} · ` +
-    `Más horas: ${resultado.juegoConValorMaximo.titulo} (${resultado.maximo})`;
+  const datos = [
+    `Horas totales: ${resultado.total}`,
+    `Media: ${resultado.media.toFixed(1)} horas`,
+    `Juegos cortos: ${resultado.cortos}`
+  ];
+
+  elementoEstadisticas.replaceChildren();
+  for (const dato of datos) {
+    const elemento = document.createElement("li");
+    elemento.textContent = dato;
+    elementoEstadisticas.append(elemento);
+  }
 }
 
 function actualizar() {
@@ -118,5 +126,5 @@ if (
   criterio = ordenGuardado;
 }
 
-pintarEstadisticas(coleccion.listar());
+pintarEstadisticas();
 actualizar();

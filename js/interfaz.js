@@ -1,4 +1,3 @@
-import { juegos } from "./datos.js";
 import { VideojuegosColeccion } from "./videojuegosColeccion.js";
 import {
   buscarPorTexto,
@@ -10,7 +9,7 @@ import {
 
 let textoBuscado = "";
 let criterio = "ninguno";
-const coleccion = VideojuegosColeccion.desdeDatos(juegos);
+let coleccion = null;
 
 function crearTarjeta(juego) {
   const tarjeta = document.createElement("article");
@@ -61,6 +60,10 @@ function pintarEstadisticas() {
 }
 
 function actualizar() {
+  if (coleccion === null) {
+    return;
+  }
+
   const juegosEncontrados = buscarPorTexto(coleccion.listar(), textoBuscado);
   const juegosOrdenados = ordenar(juegosEncontrados, criterio);
   const resumen = document.querySelector("#resumen");
@@ -126,5 +129,27 @@ if (
   criterio = ordenGuardado;
 }
 
-pintarEstadisticas();
-actualizar();
+async function cargarVideojuegos() {
+  const avisoCarga = document.querySelector("#avisoCarga");
+  avisoCarga.textContent = "Cargando…";
+
+  try {
+    const respuesta = await fetch("datos/videojuegos.json");
+
+    if (!respuesta.ok) {
+      throw new Error(`Error ${respuesta.status}`);
+    }
+
+    const datos = await respuesta.json();
+    coleccion = VideojuegosColeccion.desdeDatos(datos);
+    avisoCarga.textContent = "";
+    pintarEstadisticas();
+    actualizar();
+  } catch (error) {
+    avisoCarga.textContent = "No se pudieron cargar los datos.";
+  } finally {
+    console.log("Carga finalizada.");
+  }
+}
+
+cargarVideojuegos();

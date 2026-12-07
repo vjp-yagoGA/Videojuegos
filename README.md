@@ -37,7 +37,7 @@ Tambien use un `Set` para ver generos distintos y un `Map` para contarlos.
 
 ## Sesiones 7 y 8
 
-En `js/app.js` hay comentarios que marcan cada parte:
+En el proyecto actual el codigo esta repartido en los modulos de `js/`:
 
 - Sesion 7, reto 1: datos de los videojuegos.
 - Sesion 7, reto 2: listado con etiqueta, filtro compuesto y recuento con `switch`.
@@ -46,11 +46,39 @@ En `js/app.js` hay comentarios que marcan cada parte:
 - Sesion 8, reto 3: estadisticas.
 - Mejoras opcionales de S8: generos distintos con `Set` y recuento con `Map`.
 
-El reto 1 de S8 tambien se ejecuta al abrir la pagina y puedes repetirlo desde la consola con `ejecutarRetoListaCompra()`. El trabajo del proyecto y los retos aplicables estan juntos en `js/app.js`. El reto individual de depuracion de S7 se hace aparte; no forma parte de esta aplicacion.
+El trabajo del proyecto esta repartido en `js/datos.js`, `js/logica.js` e `js/interfaz.js`. Los retos individuales que no forman parte del proyecto no estan incluidos en la aplicacion.
 
 ## Como se abre
 
-Abre `index.html` en el navegador y luego la consola (F12). La pagina carga `js/app.js`; no hace falta cargar los archivos de practica por separado. La carpeta del proyecto se llama `sprint0`.
+Abre el proyecto con Live Server. La pagina carga `js/interfaz.js` como modulo y obtiene los datos desde `datos/videojuegos.json`. No hace falta cargar los archivos de practica por separado.
+
+## Sprint 2
+
+### Modulos
+
+- `js/datos.js` contiene los datos exportables del proyecto.
+- `js/logica.js` contiene funciones de busqueda, ordenacion, alta, eliminacion y estadisticas.
+- `js/interfaz.js` gestiona el DOM, los eventos y la carga de datos.
+
+### Clases
+
+- `Videojuego` representa cada elemento de la coleccion.
+- `Videojuego` hereda de `Publicacion` con `extends` y `super`.
+- `VideojuegosColeccion` gestiona buscar, listar, añadir, eliminar y calcular estadisticas.
+
+### Datos externos
+
+Los videojuegos se cargan desde `datos/videojuegos.json` mediante `fetch`. La carga usa `async/await`, `try/catch/finally` y comprueba `respuesta.ok`.
+
+### Funcionalidades
+
+- Busqueda por titulo o genero mientras se escribe.
+- Ordenacion por titulo y por horas jugadas.
+- Resumen con el numero de elementos visibles.
+- Aviso cuando no existen resultados.
+- Cookie que recuerda el ultimo criterio de ordenacion.
+- Panel con horas totales, media y juegos cortos.
+- Aviso de carga y mensaje de error si no llegan los datos.
 
 ## Uso de IA
 

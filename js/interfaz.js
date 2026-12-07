@@ -1,10 +1,7 @@
 import { VideojuegosColeccion } from "./videojuegosColeccion.js";
 import {
   buscarPorTexto,
-  ordenar,
-  anadir,
-  eliminarPorId,
-  estadisticas
+  ordenar
 } from "./logica.js";
 
 let textoBuscado = "";
